@@ -1,0 +1,114 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Атмосфера прошлых встреч</title><style>body{margin:0;background:#041d3f}</style></head><body>
+<div id="cian-gallery" style="display:block;background:#041d3f">
+<template>
+  <style>
+    * { box-sizing:border-box }
+    :host { display:block; background:#041d3f; color:white; font:16px/1.4 CianFriendsG,Arial,sans-serif; text-align:left }
+    section,footer { width:min(86%,1200px); margin:auto }
+    section { padding-top:24px }
+    h2 { font-size:clamp(32px,4vw,56px); letter-spacing:-.04em; line-height:1.12; margin:0 0 36px }
+    .grid { display:grid; grid-template-columns:repeat(12,1fr); grid-auto-rows:min(21vw,293px); gap:14px }
+    button { cursor:pointer; padding:0; border:0; background:none; color:inherit }
+    .grid button { grid-column:span 3; min-width:0; min-height:0; overflow:hidden; border-radius:18px; cursor:zoom-in; background:#102c52 }
+    .grid button:first-child { grid-column:span 5 }
+    .grid button:nth-child(2) { grid-column:span 4 }
+    .grid button:nth-child(5) { grid-column:span 6 }
+    .grid img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .35s }
+    .grid button:nth-child(7) img { object-position:76% center }
+    .grid button:nth-child(4) img { object-position:center 36% }
+    @media(hover:hover) { .grid button:hover img { transform:scale(1.04) } }
+    :focus-visible { outline:3px solid #82dcff; outline-offset:3px }
+    footer { display:flex; align-items:center; justify-content:space-between; padding:72px 0 36px; font-size:14px }
+    a { color:white; text-underline-offset:4px }
+    dialog { position:fixed; margin:auto; padding:0; border:none; background:transparent; color:white; max-width:96vw; max-height:96vh; overflow:visible }
+    dialog::backdrop { background:#010818ed }
+    dialog img { max-width:94vw; max-height:84vh; display:block; touch-action:pan-y pinch-zoom }
+    dialog button { position:absolute; width:44px; height:44px; background:#061633db; border-radius:50%; font:26px Arial; top:50%; transform:translateY(-50%); right:6px }
+    dialog .close { top:6px; transform:none }
+    dialog .prev { left:6px }
+    @media(max-width:900px) { section,footer { width:91% } }
+    @media(max-width:720px) {
+      h2 { font-size:8vw; margin-bottom:22px }
+      .grid { grid-template-columns:repeat(2,1fr); grid-auto-rows:auto; gap:8px }
+      .grid button:nth-child(n) { grid-column:span 1; border-radius:12px; height:47vw }
+      .grid button:is(:first-child,:nth-child(4),:nth-child(5),:nth-child(8)) { grid-column:span 2; aspect-ratio:1.5; width:100%; height:auto }
+      .grid button:nth-child(4) { aspect-ratio:1.1 }
+      footer { padding:46px 0 28px; font-size:12px }
+      footer img { width:72px }
+    }
+    @media(prefers-reduced-motion:reduce) { .grid img { transition:none } }
+  </style>
+  <section>
+    <h2>Атмосфера прошлых встреч</h2>
+    <div class="grid">
+      <button type="button" aria-label="Живое выступление на сцене Циана"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/gallery/01-sm.webp" alt="Живое выступление на сцене Циана"></button>
+      <button type="button" aria-label="Гости слушают музыку"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/gallery/02-sm.webp" alt="Гости слушают музыку"></button>
+      <button type="button" aria-label="Книга и свечи"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/gallery/03-sm.webp" alt="Книга и свечи"></button>
+      <button type="button" aria-label="Саксофонист в белом костюме"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/gallery/04-sm.webp" alt="Саксофонист в белом костюме"></button>
+      <button type="button" aria-label="Официанты с подносами настоек"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/gallery/05-sm.webp" alt="Официанты с подносами настоек"></button>
+      <button type="button" aria-label="Устрицы на льду"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/gallery/06-sm.webp" alt="Устрицы на льду"></button>
+      <button type="button" aria-label="Каллиграф за работой"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/gallery/07-sm.webp" alt="Каллиграф за работой"></button>
+      <button type="button" aria-label="Гости в зале при свечах"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/gallery/08-sm.webp" alt="Гости в зале при свечах"></button>
+      <button type="button" aria-label="Живая статуя среди гостей"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/gallery/09-sm.webp" alt="Живая статуя среди гостей"></button>
+      <button type="button" aria-label="Бармен готовит коктейль"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/gallery/10-sm.webp" alt="Бармен готовит коктейль"></button>
+    </div>
+  </section>
+  <footer>
+    <img width="100" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/logo.png" alt="Циан">
+    <a href="#rec6968258301">Зарезервировать место ↑</a>
+  </footer>
+  <dialog aria-label="Просмотр фотографий">
+    <img alt="">
+    <button class="close" type="button" aria-label="Закрыть">×</button>
+    <button class="prev" type="button" aria-label="Назад">←</button>
+    <button class="next" type="button" aria-label="Вперёд">→</button>
+  </dialog>
+</template>
+</div>
+<script>
+(() => {
+  const host = document.getElementById('cian-gallery');
+  if (!host || host.shadowRoot) return;
+  const root = host.attachShadow({mode:'open'});
+  root.append(host.querySelector('template').content.cloneNode(true));
+  const find = s => root.querySelector(s);
+  const dialog = find('dialog'), image = find('dialog img');
+  const photos = [...root.querySelectorAll('.grid img')];
+  let index = 0, startX;
+  function show(n) {
+    index = (n + photos.length) % photos.length;
+    const photo = photos[index];
+    image.alt = photo.alt;
+    image.src = photo.src;
+    const big = new Image();
+    big.onload = () => {
+      if (photos[index] === photo && dialog.open) image.src = big.src;
+    };
+    big.src = photo.src.replace('-sm.webp', '.webp');
+  }
+  photos.forEach((photo,i) => {
+    photo.parentElement.onclick = () => { show(i); dialog.showModal(); };
+  });
+  find('.close').onclick = () => dialog.close();
+  find('.prev').onclick = () => show(index-1);
+  find('.next').onclick = () => show(index+1);
+  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+  dialog.onkeydown = e => {
+    if (e.key === 'ArrowLeft') show(index-1);
+    if (e.key === 'ArrowRight') show(index+1);
+  };
+  image.ontouchstart = e => { startX = e.touches[0].clientX; };
+  image.ontouchend = e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 48) show(index + (dx < 0 ? 1 : -1));
+  };
+  find('a').onclick = e => {
+    const form = document.getElementById('cian-registration') || document.getElementById('rec6968258301');
+    if (form) {
+      e.preventDefault();
+      form.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    }
+  };
+})();
+</script>
+</body></html>
