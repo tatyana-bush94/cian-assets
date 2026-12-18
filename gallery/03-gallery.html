@@ -54,8 +54,8 @@
     </div>
   </section>
   <footer>
-    <img width="100" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/logo.png" alt="Циан">
-    <a href="#rec6968258301">Зарезервировать место ↑</a>
+    <a href="https://www.cian.ru/" style="display:flex" aria-label="Циан — главная"><img width="100" src="https://raw.githubusercontent.com/tatyana-bush94/cian-assets/main/logo.png" alt="Циан"></a>
+    <a href="#rec6996923401">Зарезервировать место ↑</a>
   </footer>
   <dialog aria-label="Просмотр фотографий">
     <img alt="">
@@ -74,17 +74,37 @@
   const find = s => root.querySelector(s);
   const dialog = find('dialog'), image = find('dialog img');
   const photos = [...root.querySelectorAll('.grid img')];
-  let index = 0, startX;
+  let index = 0, startX, version = 0;
+  const clearLarge = () => {
+    version++;
+    dialog.querySelector('.large')?.remove();
+  };
+  dialog.addEventListener('close', clearLarge);
   function show(n) {
     index = (n + photos.length) % photos.length;
     const photo = photos[index];
+    clearLarge();
+    const ticket = version;
+    const ratio = photo.naturalWidth && photo.naturalHeight
+      ? photo.naturalWidth / photo.naturalHeight
+      : (index === 2 || index === 3 ? 2/3 : 1.5);
+    image.style.width = 'min(94vw, ' + (84 * ratio) + 'vh)';
+    image.style.aspectRatio = String(ratio);
+    image.style.objectFit = 'cover';
     image.alt = photo.alt;
     image.src = photo.src;
     const big = new Image();
-    big.onload = () => {
-      if (photos[index] === photo && dialog.open) image.src = big.src;
-    };
+    big.className = 'large';
+    big.alt = '';
+    big.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none';
     big.src = photo.src.replace('-sm.webp', '.webp');
+    big.decode().then(() => {
+      if (ticket !== version || !dialog.open) return;
+      image.after(big);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        big.animate([{opacity:0},{opacity:1}], {duration:180,easing:'ease-out'});
+      }
+    }).catch(() => {});
   }
   photos.forEach((photo,i) => {
     photo.parentElement.onclick = () => { show(i); dialog.showModal(); };
@@ -102,13 +122,36 @@
     const dx = e.changedTouches[0].clientX - startX;
     if (Math.abs(dx) > 48) show(index + (dx < 0 ? 1 : -1));
   };
-  find('a').onclick = e => {
-    const form = document.getElementById('cian-registration') || document.getElementById('rec6968258301');
+  const reserve = e => {
+    const form = document.getElementById('cian-registration') || document.getElementById('rec6996923401') || document.querySelector('#allrecords [data-elem-type="form"]')?.closest('.t-rec');
     if (form) {
       e.preventDefault();
+      e.stopPropagation();
       form.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     }
   };
+  const bottom = find('footer a[href^="#"]');
+  bottom.onclick = reserve;
+  function connectHeader() {
+    const headerRoot = document.getElementById('cian-hero')?.shadowRoot;
+    if (!headerRoot) return;
+    const logo = headerRoot.querySelector('header img[alt="Циан"]');
+    if (logo && !logo.closest('a')) {
+      const link = document.createElement('a');
+      link.href = 'https://www.cian.ru/';
+      link.setAttribute('aria-label', 'Циан — главная');
+      link.style.display = 'flex';
+      logo.before(link);
+      link.append(logo);
+    }
+    const topButton = headerRoot.querySelector('a.cta[href="#rec6968258301"]');
+    if (topButton) {
+      topButton.href = bottom.getAttribute('href');
+      topButton.onclick = reserve;
+    }
+  }
+  connectHeader();
+  if (document.readyState !== 'complete') window.addEventListener('load', connectHeader, {once:true});
 })();
 </script>
 </body></html>
