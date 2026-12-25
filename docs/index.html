@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#041d3f;font:16px Arial,Helvetica,sans-serif;background:#f3f5fa}
 header{position:sticky;top:0;z-index:2;background:#fffffffa;box-shadow:0 1px 0 #092e6614}
-.bar{margin:auto;max-width:1220px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 30px;gap:14px}
+.bar{margin:auto;max-width:1220px;display:flex;justify-content:center;align-items:center;padding:16px 30px;gap:14px}
 h1{font-size:19px;letter-spacing:-.65px;margin:0}small{display:block;color:#546a89;font-size:13px;margin-top:4px}
 nav{display:flex;padding:4px;gap:3px;background:#eff4fc;border-radius:14px}
 nav a{font-size:15px;text-align:center;padding:11px 22px;min-width:78px;border-radius:11px;text-decoration:none;color:#405675;font-weight:600}
@@ -11,14 +11,12 @@ nav a:hover{background:#dce9ff}nav a[aria-current]{background:#0054fd;color:whit
 main{width:min(100%,390px);margin:28px auto 44px;background:white;border-radius:30px;box-shadow:0 12px 60px #123b8017,0 1px 3px #001c5210;padding-bottom:8px;overflow:hidden}
 article table{border-spacing:0}article td{font-family:Lato,Arial,Helvetica,sans-serif;overflow-wrap:anywhere}article img{max-width:100%}
 footer{text-align:center;color:#456388;padding:0 10px 32px;font-size:13px;line-height:20px}
-@media(max-width:850px){.bar{grid-template-columns:1fr auto;padding:12px 18px}.by{display:none}}
+@media(max-width:850px){.bar{padding:12px 18px}.by{display:none}}
 @media(max-width:620px){.bar{display:flex;flex-direction:column;gap:10px;padding:12px}.bar small{display:none}h1{font-size:16px}nav{width:min(100%,366px)}nav a{flex:1;padding:9px 5px}main{margin:14px auto 26px;border-radius:20px}}
 @media(max-width:360px){article div{letter-spacing:-.3px}}
 </style></head><body>
 
-<header><div class="bar"><div><h1>Циан · Итоги 2026 года</h1><small>Серия персональных писем</small></div>
-<nav aria-label="Выбрать письмо"><a href="#ab" aria-current="page">АБ</a><a href="#smb">СМБ</a><a href="#hosts">Хосты</a></nav>
-<div class="by">Татьяна Бушуева<small>Коммуникационный дизайн</small></div></div></header>
+<header><div class="bar"><nav aria-label="Выбрать письмо"><a href="#ab" aria-current="page">АБ</a><a href="#smb">СМБ</a><a href="#hosts">Хосты</a></nav></div></header>
 <main><article aria-label="АБ" id="ab" ><table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td style="padding:0 12px 24px"><table role="presentation" align="center" style="max-width:540px;table-layout:fixed" width="100%" border="0" cellpadding="0" cellspacing="0"><tr><td style="text-align:right;padding:16px 0;font-size:14px"><span style="color:#5b6888"><span>Открыть в браузере</span></span></td></tr>
 
 <tr><td bgcolor="#0054fd" style="padding:0;background-color:#0054fd;border-radius:20px;color:#ffffff;vertical-align:top"><div style="padding:20px 20px 0;color:#ffffff;letter-spacing:-0.5px"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;table-layout:fixed"><tr><td width="54.6%" valign="top" style="width:54.6%;vertical-align:top"><img width="95" height="24" alt="Циан" style="display:block;width:95px;height:24px;border:0" src="./year26-hd-logo.png"></td><td width="33.13%" valign="top" aria-hidden="true" style="padding:6px 0 0;vertical-align:top"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="6" style="width:6px"><tr><td bgcolor="#ffffff" width="6" height="6" style="width:6px;height:6px;line-height:6px;font-size:1px;mso-line-height-rule:exactly;background-color:#ffffff;border-radius:50%">&nbsp;</td></tr></table></td><td valign="top" aria-hidden="true" style="padding:9px 0 0;vertical-align:top"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="12" style="width:12px"><tr><td bgcolor="#ffffff" width="12" height="12" style="width:12px;height:12px;line-height:12px;font-size:1px;mso-line-height-rule:exactly;background-color:#ffffff;border-radius:50%">&nbsp;</td></tr></table></td></tr></table><div style="padding-top:24px;font-size:32px;line-height:36px;font-weight:700"><span>Ваш 2026 год на Циан</span></div><div style="padding-top:8px;font-size:16px;line-height:24px;font-weight:400"><span>Год больших возможностей и квадратных метров</span></div></div><img alt="" width="540" height="340" src="./year26-hd-cover.png" style="display:block;width:100%;height:auto;border:0;border-radius:0 0 20px 20px"></td></tr>
